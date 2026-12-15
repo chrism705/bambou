@@ -25,11 +25,18 @@ button{font:inherit;font-weight:600;min-height:50px;border:0;border-radius:14px;
   const base = new Promise((ok, ko) => { const r = indexedDB.open("bambou-cle", 1); r.onupgradeneeded = () => r.result.createObjectStore("k"); r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); });
   const lire = async () => { const d = await base; return new Promise((ok) => { const q = d.transaction("k").objectStore("k").get("cle"); q.onsuccess = () => ok(q.result); q.onerror = () => ok(null); }); };
   const garder = async (k) => { const d = await base; return new Promise((ok) => { const t = d.transaction("k", "readwrite"); t.objectStore("k").put(k, "cle"); t.oncomplete = ok; t.onerror = ok; }); };
-  const prendre = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error("reseau"); return r; };
+  const SON = "prepo-son-1";
+  const prendre = async (u) => {
+    const son = u.includes("/"); let c = null;          // les sons restent sur l'appareil, toujours chiffrés
+    if (son) try { c = await caches.open(SON); const d = await c.match(new URL(u, location.href).href); if (d) return d; } catch (e) {}
+    const r = await fetch(u); if (!r.ok) throw new Error("reseau");
+    if (c) try { await c.put(new URL(u, location.href).href, r.clone()); } catch (e) {}
+    return r;
+  };
   const ouvrir = (cle) => async (u) => { const d = new Uint8Array(await (await prendre(u)).arrayBuffer()); return crypto.subtle.decrypt({ name: "AES-GCM", iv: d.slice(0, 12) }, cle, d.slice(12)); };
   async function entrer(cle) {
     const o = ouvrir(cle), html = new TextDecoder().decode(await o("app.bin"));
-    window.BAMBOU = { ouvrir: o };
+    window.BAMBOU = { ouvrir: o, garder: (u) => prendre(u).then((r) => r.arrayBuffer()) };
     document.open(); document.write(html); document.close();
   }
   async function depuisCode(code) {
