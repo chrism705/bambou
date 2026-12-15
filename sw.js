@@ -5,7 +5,7 @@ self.addEventListener("install", (e) => e.waitUntil(caches.open(APP).then((c) =>
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((n) => n.startsWith("bambou-") && n !== APP && n !== SON).map((n) => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url);
-  if (e.request.method !== "GET" || u.origin !== location.origin) return;
+  if (e.request.method !== "GET" || u.origin !== location.origin || u.pathname.includes("/prepo/")) return;
   if (u.pathname.includes("/a/")) {
     e.respondWith(caches.open(SON).then(async (c) => {
       const r = await c.match(u.href); if (r) return r;
