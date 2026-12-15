@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mon équilibre</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Équilibre"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0a0f0b" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0a0f0b" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-192.png">
+<style>
+:root{color-scheme:dark;--bg:#0f1610;--ink:#e6ecd6;--soft:#9fae92;--vert:#d8b86e;--ligne:#3a4a35;--champ:#172018}
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+form{width:min(340px,100%);display:grid;gap:14px;text-align:center}img{width:96px;border-radius:22px;margin:0 auto}h1{font:700 32px/1.1 Georgia,serif;margin:0}
+p{margin:0;color:var(--soft)}input{font:inherit;width:100%;padding:13px 16px;border:1px solid var(--ligne);border-radius:14px;background:var(--champ);color:inherit}
+button{font:inherit;font-weight:600;min-height:50px;border:0;border-radius:14px;background:var(--vert);color:var(--bg)}button:disabled{opacity:.6}
+:focus-visible{outline:2px solid #b8954a;outline-offset:2px}#msg{min-height:1.5em}label{position:absolute;left:-9999px}[hidden]{display:none}
+</style></head><body>
+<form id="f" hidden><img src="icone-180.png" alt=""><h1>Mon équilibre</h1><p>Entre ton code, le même que pour Bambou. L'iPhone s'en souviendra.</p>
+<input type="text" name="username" value="Bambou" autocomplete="username" hidden>
+<label for="c">Code</label><input id="c" type="password" autocomplete="current-password" autocapitalize="off" required>
+<button id="b">Ouvrir</button><p id="msg" role="status"></p></form>
+<script>
+(() => {
+  const $ = (i) => document.getElementById(i), b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const base = new Promise((ok, ko) => { const r = indexedDB.open("bambou-cle", 1); r.onupgradeneeded = () => r.result.createObjectStore("k"); r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); });
+  const lire = async () => { const d = await base; return new Promise((ok) => { const q = d.transaction("k").objectStore("k").get("cle"); q.onsuccess = () => ok(q.result); q.onerror = () => ok(null); }); };
+  const garder = async (k) => { const d = await base; return new Promise((ok) => { const t = d.transaction("k", "readwrite"); t.objectStore("k").put(k, "cle"); t.oncomplete = ok; t.onerror = ok; }); };
+  const SON = "eq-son-1";
+  const prendre = async (u) => {
+    const son = u.includes("/"); let c = null;          // les sons restent sur l'appareil, toujours chiffrés
+    if (son) try { c = await caches.open(SON); const d = await c.match(new URL(u, location.href).href); if (d) return d; } catch (e) {}
+    const r = await fetch(u); if (!r.ok) throw new Error("reseau");
+    if (c) try { await c.put(new URL(u, location.href).href, r.clone()); } catch (e) {}
+    return r;
+  };
+  const ouvrir = (cle) => async (u) => { const d = new Uint8Array(await (await prendre(u)).arrayBuffer()); return crypto.subtle.decrypt({ name: "AES-GCM", iv: d.slice(0, 12) }, cle, d.slice(12)); };
+  async function entrer(cle) {
+    const o = ouvrir(cle), html = new TextDecoder().decode(await o("app.bin"));
+    window.BAMBOU = { ouvrir: o, garder: (u) => prendre(u).then((r) => r.arrayBuffer()) };
+    document.open(); document.write(html); document.close();
+  }
+  async function depuisCode(code) {
+    const j = await (await prendre("cle.json")).json();
+    const m = await crypto.subtle.importKey("raw", new TextEncoder().encode(code.normalize("NFC").trim()), "PBKDF2", false, ["deriveKey"]);
+    const e = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: b64(j.sel), iterations: j.tours }, m, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    let brut; try { brut = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(j.iv) }, e, b64(j.cle)); } catch (x) { throw new Error("code"); }
+    return crypto.subtle.importKey("raw", brut, "AES-GCM", false, ["decrypt"]);
+  }
+  const montrer = (t) => { $("f").hidden = false; $("msg").textContent = t || ""; };
+  $("f").addEventListener("submit", async (e) => {
+    e.preventDefault(); $("b").disabled = true; $("msg").textContent = "Ouverture";
+    try { const k = await depuisCode($("c").value); await garder(k).catch(() => {}); await entrer(k); }
+    catch (x) { $("b").disabled = false; montrer(x.message === "code" ? "Ce n'est pas le bon code." : "Impossible d'ouvrir Mon équilibre. Vérifie ta connexion."); }
+  });
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  (async () => { let k = null; try { k = await lire(); } catch (e) {} if (!k) return montrer(); try { await entrer(k); } catch (e) { montrer(e.name === "OperationError" ? "Entre ton code à nouveau." : "Impossible d'ouvrir Mon équilibre. Vérifie ta connexion."); } })();
+})();
+</script></body></html>
