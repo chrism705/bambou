@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Réglages de la montre</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#0f1610;color:#e6ecd6;font:17px/1.5 -apple-system,system-ui,sans-serif;padding:24px 18px}
+h1{font:700 28px/1.15 Georgia,serif;margin:0 0 10px}p{color:#a9b89b;margin:0 0 14px}
+textarea{width:100%;min-height:110px;font:15px ui-monospace,monospace;padding:12px;border-radius:12px;border:1px solid #4a5d3d;background:#16210f;color:#e6ecd6}
+button{width:100%;min-height:50px;margin-top:12px;border-radius:12px;font:inherit;font-weight:600;border:1px solid #c5dc94;background:#c5dc94;color:#16210f}
+button.sec{background:none;color:#c5dc94}#msg{color:#e6ecd6;font-weight:600;margin-top:12px}
+</style></head><body>
+<h1>Lier à Mon équilibre</h1>
+<p id="etat">Colle ici le code de liaison qui commence par EQ1. Tu le trouves dans Mon équilibre, carte « Montre Pebble », bouton « Code de liaison ».</p>
+<textarea id="code" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="EQ1.…" aria-label="Code de liaison"></textarea>
+<button id="ok">Enregistrer</button>
+<button id="fin" class="sec">Délier cette appli</button>
+<button id="ann" class="sec">Annuler</button>
+<p id="msg" role="status"></p>
+<script>
+{
+  // Page sans secret : le code ne fait que passer à l'appli Pebble du téléphone.
+  const q = new URLSearchParams(location.search), retour = q.get("return_to") || "pebblejs://close#";
+  if (location.hash === "#1") document.getElementById("etat").textContent = "Cette appli est déjà liée. Colle un nouveau code pour la relier autrement, ou délie-la.";
+  const fermer = (v) => { location.href = retour + encodeURIComponent(v); };
+  document.getElementById("ok").onclick = () => {
+    const c = document.getElementById("code").value.replace(/\s/g, "");
+    if (!/^EQ1\.[A-Za-z0-9+/=]{40,}$/.test(c)) { document.getElementById("msg").textContent = "Ce n'est pas un code de liaison : il doit commencer par EQ1."; return; }
+    fermer(JSON.stringify({ code: c }));
+  };
+  document.getElementById("fin").onclick = () => fermer(JSON.stringify({ code: "" }));
+  document.getElementById("ann").onclick = () => fermer("");
+}
+</script>
+</body></html>
