@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Réglages · Notes vocales</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#101214;color:#ececec;font:17px/1.5 -apple-system,system-ui,sans-serif;padding:24px 18px}
+h1{font:700 28px/1.15 Georgia,serif;margin:0 0 10px}p{color:#a8adb3;margin:0 0 14px}
+label{display:block;font-weight:600;margin:16px 0 6px}
+input{width:100%;font:15px ui-monospace,monospace;padding:12px;border-radius:12px;border:1px solid #474c52;background:#1a1d20;color:#ececec}
+button{width:100%;min-height:50px;margin-top:14px;border-radius:12px;font:inherit;font-weight:600;border:1px solid #ececec;background:#ececec;color:#101214}
+button.sec{background:none;color:#ececec}#msg{font-weight:600;margin-top:12px}
+</style></head><body>
+<h1>Notes vocales</h1>
+<p id="etat">Colle l'adresse de ton script Google (elle se termine par /exec) et sa clé. Tes notes partiront en PDF dans Drive, dossier « Notes Pebble ».</p>
+<label for="url">Adresse du script</label>
+<input id="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec">
+<label for="cle">Clé</label>
+<input id="cle" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="la CLE écrite en haut du script">
+<button id="ok">Enregistrer</button>
+<button id="fin" class="sec">Effacer les réglages</button>
+<button id="ann" class="sec">Annuler</button>
+<p id="msg" role="status"></p>
+<script>
+{
+  // Page sans secret : l'adresse et la clé ne font que passer à l'appli Pebble du téléphone.
+  const q = new URLSearchParams(location.search), retour = q.get("return_to") || "pebblejs://close#";
+  if (location.hash === "#1") document.getElementById("etat").textContent = "C'est déjà réglé. Colle une nouvelle adresse pour la changer, ou efface les réglages.";
+  const fermer = (v) => { location.href = retour + encodeURIComponent(v); };
+  const msg = (t) => { document.getElementById("msg").textContent = t; };
+  document.getElementById("ok").onclick = () => {
+    const url = document.getElementById("url").value.trim(), cle = document.getElementById("cle").value.trim();
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)) return msg("L'adresse doit commencer par https://script.google.com/macros/s/ et finir par /exec.");
+    if (cle.length < 8) return msg("Il manque la clé du script.");
+    fermer(JSON.stringify({ url, cle }));
+  };
+  document.getElementById("fin").onclick = () => fermer(JSON.stringify({ url: "" }));
+  document.getElementById("ann").onclick = () => fermer("");
+}
+</script>
+</body></html>
