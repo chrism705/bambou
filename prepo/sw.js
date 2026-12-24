@@ -1,5 +1,5 @@
 /* Copie hors ligne. Tout ce qui est gardé ici reste chiffré. */
-const APP = "prepo-app-1", SON = "prepo-son-1";
+const APP = "prepo-app-2", SON = "prepo-son-1";
 const BASE = ["./", "app.bin", "cle.json", "manifest.webmanifest", "icone-180.png", "icone-192.png"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(APP).then((c) => Promise.all(BASE.map((u) => c.add(new Request(u, { cache: "reload" }))))).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((n) => n.startsWith("prepo-") && n !== APP && n !== SON).map((n) => caches.delete(n)))).then(() => self.clients.claim())));
