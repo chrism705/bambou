@@ -1,0 +1,24 @@
+[
+ {
+  "id": "n-20261226-etiquette-ia",
+  "date": "2026-12-26",
+  "theme": "ia",
+  "titre": "Fait par une IA ? Ça doit se dire",
+  "texte": "Le règlement européen sur l'IA demande maintenant aux fournisseurs de signaler les contenus créés ou modifiés par une IA, et de prévenir quand on parle à une machine. Les outils déjà en vente avant le 2 août 2026 avaient un délai : il a pris fin le 2 décembre.",
+  "essai": "Prochain chatbot d'un service client : cherche où il dit qu'il est une machine.",
+  "phrase": "Une IA doit montrer sa carte.",
+  "source": ["Service-public, décembre 2026", "https://www.service-public.gouv.fr/particuliers/actualites/A19029?lang=en"],
+  "dessin": ["j", "robot:Une machine", "scroll:Elle le dit"]
+ },
+ {
+  "id": "n-20261226-schaeffler",
+  "date": "2026-12-26",
+  "theme": "com",
+  "titre": "Schaeffler resserre ses usines",
+  "texte": "Annonce du 3 novembre 2026 : le fabricant des roulements FAG et INA prévoit 3 460 postes en moins en Europe et la fermeture de cinq usines. Le site alsacien de Haguenau est épargné. Quand une production déménage, des délais et des références peuvent bouger.",
+  "essai": "Sur tes références FAG et INA critiques : demande le délai du jour, et note un équivalent.",
+  "phrase": "Une usine ferme, un délai peut s'ouvrir.",
+  "source": ["Societe.tech, novembre 2026", "https://www.societe.tech/schaeffler-reorganise-ses-usines-europeennes-mais-epargne-son-complexe-de-haguenau/"],
+  "dessin": ["f", "Usine", "Délai ?", "Équivalent"]
+ }
+]
