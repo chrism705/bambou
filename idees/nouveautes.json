@@ -1,5 +1,38 @@
 [
  {
+  "id": "n-20261228-guide-machines",
+  "date": "2026-12-28",
+  "theme": "ing",
+  "titre": "Machines : un début de mode d'emploi",
+  "texte": "La Commission européenne a mis en ligne les premières parties de son guide sur le règlement Machines, a signalé l'UNM le 15 décembre 2026. Elles parlent de cybersécurité, de vibrations, de sièges et de lignes électriques aériennes. Le guide est encore partiel. Le règlement, lui, s'applique le 20 janvier 2027.",
+  "essai": "Machine neuve connectée au réseau ? Demande au fabricant comment ses commandes sont protégées d'une modification.",
+  "phrase": "Une machine sûre se protège aussi du piratage.",
+  "source": ["UNM, 15 décembre 2026", "https://unm.fr/en/actualite/reglement-machines-la-commission-europeenne-publie-les-premieres-sections-du-guide-dapplication/"],
+  "dessin": ["j", "gear:La machine", "lock:Protégée", "scroll:Le guide"]
+ },
+ {
+  "id": "n-20261228-malus-2027",
+  "date": "2026-12-28",
+  "theme": "aut",
+  "titre": "Malus 2027 : la carte grise décide",
+  "texte": "En France, le malus CO2 doit démarrer à 103 g/km le 1er janvier 2027, contre 108 en 2026. À 150 g/km, il passe de 4 279 à 5 715 €. C'est la première immatriculation qui compte, pas la commande. Barème voté dès le budget 2025, relevé le 7 décembre : le budget 2027 pouvait encore retoucher le cas des hybrides.",
+  "essai": "Voiture neuve commandée ? Demande la date d'immatriculation prévue, puis refais le calcul du malus.",
+  "phrase": "Le bon de commande ne fige pas le malus.",
+  "source": ["Mondial de l'auto, 7 décembre 2026", "https://mondial.paris/actualites/auto-pratique/malus-ecologique-2027-un-bareme-encore-plus-severe-102713.html"],
+  "dessin": ["b", "2026:4279:4 279 €", "2027:5715:5 715 €"]
+ },
+ {
+  "id": "n-20261228-salaire-minimum-lux",
+  "date": "2026-12-28",
+  "theme": "pol",
+  "titre": "Luxembourg : le salaire minimum monte",
+  "texte": "Les députés luxembourgeois ont voté la hausse à l'unanimité le 8 décembre 2026. Au 1er janvier 2027, le minimum gagne 3,8 % : 2 876,60 € brut par mois à temps plein sans qualification, et 3 451,92 € avec qualification, soit 20 % de plus.",
+  "essai": "Devis avec de la main-d'œuvre au Luxembourg en 2027 ? Vérifie que le taux horaire est à jour.",
+  "phrase": "Un salaire qui bouge fait bouger les devis.",
+  "source": ["Lesfrontaliers.lu, 8 décembre 2026", "https://www.lesfrontaliers.lu/emploi/le-parlement-donne-son-feu-vert-a-la-hausse-du-salaire-social-minimum/"],
+  "dessin": ["b", "2026:2771:2 771 €", "2027:2877:2 877 €"]
+ },
+ {
   "id": "n-20261226-etiquette-ia",
   "date": "2026-12-26",
   "theme": "ia",
